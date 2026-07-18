@@ -1,4 +1,4 @@
-import { Client, Events, GatewayIntentBits, MessageFlags } from "discord.js";
+import { ActivityType, Client, Events, GatewayIntentBits, MessageFlags } from "discord.js";
 import { findAnime, AnimeNotFoundError } from "./anime-service.js";
 import { buildAnimeEmbed } from "./command.js";
 import { config } from "./config.js";
@@ -8,6 +8,10 @@ const lastRequestByUser = new Map<string, number>();
 const COOLDOWN_MS = 8_000;
 
 client.once(Events.ClientReady, (readyClient) => {
+  readyClient.user.setPresence({
+    activities: [{ name: "anime", type: ActivityType.Watching }],
+    status: "dnd",
+  });
   console.log(`Ready as ${readyClient.user.tag}.`);
 });
 
